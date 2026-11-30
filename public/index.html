@@ -29,31 +29,42 @@
     </div>
   </section>
 
-  <section id="work" class="work section work-archive" aria-labelledby="work-title">
-    <div class="archive-heading"><h2 id="work-title">WORK</h2></div>
-    <div class="archive-columns" aria-hidden="true"><span>PROJECT</span><span>FORMAT</span><span>PREVIEW</span></div>
-    <div class="archive-list" aria-label="작업 포트폴리오">
-      <article class="archive-row is-open" data-work="wooing" style="--project-accent:var(--archive-blue)">
-        <div class="archive-name"><h3><button class="archive-toggle" type="button" aria-expanded="true" aria-controls="preview-wooing">WOOING</button></h3><p class="archive-subtitle">우잉 주얼리</p><button type="button" class="archive-action" data-project="wooing">PLAY FILM</button></div>
-        <p class="archive-format">브랜드 콘텐츠</p>
-        <div class="archive-visual" id="preview-wooing"><button type="button" class="archive-thumb" aria-label="WOOING 영상 재생"><img src="assets/film-wooing.webp" alt="푸른 빛 아래의 우잉 주얼리" width="720" height="940" loading="lazy"><span class="archive-preview-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button></div>
+  <section id="work" class="work section work-library" aria-labelledby="work-title">
+    <div class="library-heading"><h2 id="work-title">WORK</h2><label class="work-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input id="work-search" type="search" placeholder="프로젝트 검색" aria-label="프로젝트 검색" autocomplete="off"></label></div>
+    <div class="work-filters" role="group" aria-label="프로젝트 카테고리"><button type="button" data-filter="all" aria-pressed="true">전체</button><button type="button" data-filter="ad" aria-pressed="false">광고</button><button type="button" data-filter="brand" aria-pressed="false">브랜드 콘텐츠</button><button type="button" data-filter="character" aria-pressed="false">캐릭터</button></div>
+    <div class="film-grid" aria-label="작업 포트폴리오">
+      <article class="film-card" data-categories="ad brand" data-search="WOOING 우잉 주얼리">
+        <button type="button" class="film-open" data-project="wooing" aria-label="WOOING 영상 재생">
+          <span class="film-thumb" style="--thumb:url('assets/thumb-wooing.webp')"><img src="assets/thumb-wooing.webp" alt="우잉 주얼리" loading="lazy" decoding="async"></span>
+          <span class="film-caption"><strong>WOOING</strong><span class="film-play"><span aria-hidden="true">▶</span> PLAY</span></span>
+        </button>
       </article>
-      <article class="archive-row" data-work="parking" style="--project-accent:var(--archive-green)">
-        <div class="archive-name"><h3><button class="archive-toggle" type="button" aria-expanded="false" aria-controls="preview-parking">Parking Friends</button></h3><p class="archive-subtitle">파킹프렌즈</p><button type="button" class="archive-action" data-project="parking">VIEW PROJECT</button></div>
-        <p class="archive-format">브랜드 콘텐츠</p>
-        <div class="archive-visual" id="preview-parking"><button type="button" class="archive-thumb" aria-label="Parking Friends 미리보기 펼치기"><img src="assets/film-parking.webp" alt="파킹프렌즈 캐릭터 콘텐츠" width="720" height="940" loading="lazy"><span class="archive-preview-icon" aria-hidden="true">+</span></button></div>
+      <article class="film-card" data-categories="brand character" data-search="Parking Friends 파킹프렌즈">
+        <button type="button" class="film-open" data-project="parking" aria-label="Parking Friends 이미지 보기">
+          <span class="film-thumb portrait" style="--thumb:url('assets/film-parking.webp')"><img src="assets/film-parking.webp" alt="파킹프렌즈" loading="lazy" decoding="async"></span>
+          <span class="film-caption"><strong>Parking Friends</strong><span class="film-play">VIEW</span></span>
+        </button>
       </article>
-      <article class="archive-row" data-work="kipling" style="--project-accent:var(--archive-pink)">
-        <div class="archive-name"><h3><button class="archive-toggle" type="button" aria-expanded="false" aria-controls="preview-kipling">Kipling</button></h3><p class="archive-subtitle">키플링</p><button type="button" class="archive-action" data-project="kipling">VIEW PROJECT</button></div>
-        <p class="archive-format">브랜드 콘텐츠</p>
-        <div class="archive-visual" id="preview-kipling"><button type="button" class="archive-thumb" aria-label="Kipling 미리보기 펼치기"><img src="assets/film-kipling.webp" alt="분홍색 키플링 몽키 캐릭터" width="720" height="940" loading="lazy"><span class="archive-preview-icon" aria-hidden="true">+</span></button></div>
+      <article class="film-card" data-categories="brand character" data-search="Kipling 키플링">
+        <button type="button" class="film-open" data-project="kipling" aria-label="Kipling 이미지 보기">
+          <span class="film-thumb portrait" style="--thumb:url('assets/film-kipling.webp')"><img src="assets/film-kipling.webp" alt="키플링" loading="lazy" decoding="async"></span>
+          <span class="film-caption"><strong>Kipling</strong><span class="film-play">VIEW</span></span>
+        </button>
       </article>
-      <article class="archive-row" data-work="buldak" style="--project-accent:var(--archive-orange)">
-        <div class="archive-name"><h3><button class="archive-toggle" type="button" aria-expanded="false" aria-controls="preview-buldak">Samyang Buldak</button></h3><p class="archive-subtitle">삼양 불닭</p><button type="button" class="archive-action" data-project="buldak">VIEW PROJECT</button></div>
-        <p class="archive-format">브랜드 콘텐츠</p>
-        <div class="archive-visual" id="preview-buldak"><button type="button" class="archive-thumb" aria-label="Samyang Buldak 미리보기 펼치기"><img src="assets/film-buldak.webp" alt="삼양 불닭 브랜드 콘텐츠" width="720" height="940" loading="lazy"><span class="archive-preview-icon" aria-hidden="true">+</span></button></div>
+      <article class="film-card" data-categories="ad brand character" data-search="Samyang Buldak 삼양 불닭볶음면">
+        <button type="button" class="film-open" data-project="buldak" aria-label="Samyang Buldak 영상 재생">
+          <span class="film-thumb portrait" style="--thumb:url('assets/thumb-buldak.webp')"><img src="assets/thumb-buldak.webp" alt="삼양 불닭볶음면" loading="lazy" decoding="async"></span>
+          <span class="film-caption"><strong>Samyang Buldak</strong><span class="film-play"><span aria-hidden="true">▶</span> PLAY</span></span>
+        </button>
+      </article>
+      <article class="film-card" data-categories="ad brand character" data-search="Knotted 노티드 바닐라 생크림 도넛">
+        <button type="button" class="film-open" data-project="knotted" aria-label="Knotted 영상 재생">
+          <span class="film-thumb portrait" style="--thumb:url('assets/thumb-knotted.webp')"><img src="assets/thumb-knotted.webp" alt="노티드 바닐라 생크림 도넛" loading="lazy" decoding="async"></span>
+          <span class="film-caption"><strong>Knotted</strong><span class="film-play"><span aria-hidden="true">▶</span> PLAY</span></span>
+        </button>
       </article>
     </div>
+    <p id="work-empty" class="work-empty" role="status" hidden>검색 결과가 없습니다. 다른 검색어나 카테고리를 선택해 주세요.</p>
   </section>
 
   <section id="about" class="about section">

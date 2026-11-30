@@ -1,0 +1,42 @@
+/* Home-only art direction. Existing WORK / ABOUT / CONTACT styles are retained. */
+:root{--home-bg:#0b0b0d;--home-accent:#7d90f3;--home-text:#f5f4f0}
+.header.home-header{background:rgba(11,11,13,.97);color:var(--home-text);border-bottom-color:transparent;backdrop-filter:blur(16px)}
+.header.home-header .logo-crop{mix-blend-mode:screen}
+.header.home-header .logo-crop img{filter:invert(1) hue-rotate(180deg)}
+.header.home-header nav a{font-size:14px;letter-spacing:.13em;font-weight:400}
+.header.home-header nav a.active,.header.home-header nav a:hover{color:var(--home-accent)}
+.header.home-header nav a::after{display:none}
+.header.home-header .menu-toggle{color:var(--home-text)}
+.hero{background:radial-gradient(ellipse at 85% 38%,#17171b 0%,#0d0d10 40%,var(--home-bg) 74%);color:var(--home-text);min-height:calc(100svh - 105px);padding-top:0;padding-bottom:42px;display:grid;grid-template-rows:1fr auto;position:relative;border-bottom:1px solid #303035}
+.hero-stage{align-self:center;padding:75px 0 85px}
+.hero-kicker{font-size:clamp(14px,1.55vw,25px);letter-spacing:.16em;line-height:1.5;color:var(--home-accent);font-weight:400;margin:0 0 36px}
+.hero h1{font-size:clamp(72px,8.65vw,158px);font-weight:400;letter-spacing:-.055em;line-height:1.02;margin:0}
+.hero h1>span:first-child,.hero-period{color:var(--home-accent)}
+.hero-base{display:grid;grid-template-columns:1.3fr .7fr 1fr;gap:35px;align-items:end}
+.hero-intro p{font-size:16px;line-height:1.85;letter-spacing:.01em;color:#a4a4ad;margin:0}
+.hero-intro .hero-signature{font-size:14px;letter-spacing:.09em;color:var(--home-accent);margin-bottom:6px;font-weight:600}
+.hero-location{font-size:14px;letter-spacing:.13em;color:#a4a4ad;margin:0 0 3px;text-align:center}
+.hero-links{display:flex;flex-direction:column;align-items:flex-end;gap:23px}
+.hero-contact{display:inline-flex;align-items:center;justify-content:center;min-width:180px;padding:20px 32px;border-radius:99px;background:var(--home-accent);color:#0b0b0d;font-size:16px;font-weight:600;transition:background .2s,transform .2s}
+.hero-contact:hover{background:#a6b4ff;transform:translateY(-2px)}
+.hero-work{font-size:12px;letter-spacing:.12em;color:#b7b7c1;display:flex;align-items:center;gap:14px;padding:4px 0}
+.hero-work:hover{color:var(--home-text)}
+.scroll-line{height:26px;width:1px;background:linear-gradient(#7d90f3,transparent);display:inline-block}
+.hero a:focus-visible,.home-header a:focus-visible,.home-header button:focus-visible{outline-color:#bac5ff}
+@media(min-width:1600px){.hero-stage{padding-top:105px;padding-bottom:110px}}
+@media(max-width:760px){
+ .header.home-header nav{background:#0b0b0d;border-bottom-color:#303035}
+ .header.home-header nav a{font-size:22px;letter-spacing:.07em}
+ .hero{min-height:calc(100svh - 80px);padding-bottom:28px}
+ .hero-stage{padding:72px 0 70px}
+ .hero-kicker{font-size:12px;letter-spacing:.09em;margin-bottom:26px}
+ .hero h1{font-size:clamp(45px,10.9vw,82px);line-height:1.12;letter-spacing:-.055em}
+ .hero-base{grid-template-columns:1fr;gap:24px}
+ .hero-intro p{font-size:14px;line-height:1.9}
+ .hero-intro .hero-signature{font-size:12px}
+ .hero-location{display:none}
+ .hero-links{flex-direction:row;align-items:center;justify-content:space-between;gap:14px}
+ .hero-contact{font-size:14px;padding:15px 20px;min-width:135px}
+ .hero-work{font-size:10px;letter-spacing:.03em;gap:8px}
+}
+@media(max-height:700px) and (min-width:761px){.hero-stage{padding:45px 0}.hero h1{font-size:min(8vw,100px)}.hero-kicker{margin-bottom:20px}.hero{padding-bottom:28px}}

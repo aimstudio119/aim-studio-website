@@ -18,3 +18,40 @@ dialog.addEventListener('click',e=>{const r=dialog.getBoundingClientRect();if(e.
 dialog.addEventListener('close',()=>{media.querySelector('video')?.pause();media.replaceChildren();document.body.classList.remove('modal-open');opener?.focus({preventScroll:true});});
 document.querySelector('#year').textContent=new Date().getFullYear();
 
+
+// Horizontal work gallery: native touch scrolling, mouse drag and keyboard controls.
+const filmstrip=document.querySelector('.filmstrip');
+const filmCards=[...filmstrip.querySelectorAll('.film-card')];
+const filmProgress=document.querySelector('.filmstrip-progress');
+const filmPrev=document.querySelector('.film-prev');
+const filmNext=document.querySelector('.film-next');
+const motion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
+function filmCenter(card){return card.offsetLeft-(filmstrip.clientWidth-card.offsetWidth)/2;}
+function syncFilmProgress(){const max=filmstrip.scrollWidth-filmstrip.clientWidth;filmProgress.value=max>0?100*filmstrip.scrollLeft/max:0;filmPrev.disabled=filmstrip.scrollLeft<2;filmNext.disabled=filmstrip.scrollLeft>=max-2;}
+function stepFilm(direction){const center=filmstrip.scrollLeft+filmstrip.clientWidth/2;let nearest=0;filmCards.forEach((card,i)=>{if(Math.abs(card.offsetLeft+card.offsetWidth/2-center)<Math.abs(filmCards[nearest].offsetLeft+filmCards[nearest].offsetWidth/2-center))nearest=i;});const target=filmCards[Math.max(0,Math.min(filmCards.length-1,nearest+direction))];filmstrip.scrollTo({left:filmCenter(target),behavior:motion()});}
+filmPrev.addEventListener('click',()=>stepFilm(-1));
+filmNext.addEventListener('click',()=>stepFilm(1));
+filmProgress.addEventListener('input',()=>{filmstrip.scrollLeft=(filmstrip.scrollWidth-filmstrip.clientWidth)*Number(filmProgress.value)/100;});
+filmstrip.addEventListener('scroll',syncFilmProgress,{passive:true});
+filmstrip.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stepFilm(e.key==='ArrowRight'?1:-1);}else if(e.key==='Home'||e.key==='End'){e.preventDefault();filmstrip.scrollTo({left:e.key==='Home'?0:filmstrip.scrollWidth,behavior:motion()});}});
+let filmDrag=null,blockFilmClick=false;
+filmstrip.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;blockFilmClick=false;filmDrag={id:e.pointerId,x:e.clientX,left:filmstrip.scrollLeft,moved:false};});
+filmstrip.addEventListener('pointermove',e=>{if(!filmDrag||e.pointerId!==filmDrag.id)return;const delta=e.clientX-filmDrag.x;if(!filmDrag.moved&&Math.abs(delta)>6){filmDrag.moved=true;filmstrip.setPointerCapture(e.pointerId);filmstrip.classList.add('is-dragging');}if(filmDrag.moved){e.preventDefault();filmstrip.scrollLeft=filmDrag.left-delta;}});
+function endFilmDrag(e){if(!filmDrag||e.pointerId!==filmDrag.id)return;blockFilmClick=filmDrag.moved;filmDrag=null;filmstrip.classList.remove('is-dragging');if(filmstrip.hasPointerCapture(e.pointerId))filmstrip.releasePointerCapture(e.pointerId);}
+filmstrip.addEventListener('pointerup',endFilmDrag);
+filmstrip.addEventListener('pointercancel',endFilmDrag);
+filmstrip.addEventListener('pointerleave',e=>{if(filmDrag&&!filmDrag.moved)endFilmDrag(e);});
+filmstrip.addEventListener('click',e=>{if(blockFilmClick&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();blockFilmClick=false;}},true);
+new ResizeObserver(syncFilmProgress).observe(filmstrip);
+requestAnimationFrame(()=>{filmstrip.scrollLeft=filmCenter(filmCards[1]);syncFilmProgress();});
+
+const inquiryForm=document.querySelector('#inquiry-form');
+inquiryForm.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!inquiryForm.reportValidity())return;
+ const values=new FormData(inquiryForm);
+ const subject='[AIM STUDIO] '+values.get('type')+' 문의 · '+values.get('name');
+ const body=['문의 유형: '+values.get('type'),'이름: '+values.get('name'),'회사 / 소속: '+(values.get('company')||'-'),'회신 이메일: '+values.get('email'),'','문의 내용:',values.get('message')].join('\n');
+ window.location.href='mailto:ai.moonlightent@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ document.querySelector('#contact-status').textContent='메일 앱에서 전송을 완료해 주세요. 앱이 열리지 않으면 ai.moonlightent@gmail.com으로 직접 보내주세요.';
+});

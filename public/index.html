@@ -25,19 +25,19 @@
     <div class="hero-base">
       <div class="hero-intro"><p class="hero-signature">AIM STUDIO / AI CREATIVE</p><p>상상에 움직임을, 브랜드에 새로운 장면을.<br>AI로 만드는 광고와 콘텐츠.<br>아이디어를 현실로 만드는 AIM STUDIO.</p></div>
       <p class="hero-location">SEOUL / KOREA</p>
-      <div class="hero-links"><a class="hero-contact" href="mailto:ai.ai.moonlightent@gmail.com">프로젝트 문의</a><a class="hero-work" href="#work">EXPLORE OUR WORK <span class="scroll-line" aria-hidden="true"></span></a></div>
+      <div class="hero-links"><a class="hero-contact" href="mailto:ai.moonlightent@gmail.com">프로젝트 문의</a><a class="hero-work" href="#work">EXPLORE OUR WORK <span class="scroll-line" aria-hidden="true"></span></a></div>
     </div>
   </section>
 
-  <section id="work" class="work section">
-    <div class="section-top"><span class="label">01 / SELECTED WORK</span><span class="small">AI × CREATIVE</span></div>
-    <div class="section-heading"><h2>Made to<br><em>move you.</em></h2><p>브랜드마다 다른 이야기.<br>그 이야기에 꼭 맞는 새로운 장면.</p></div>
-    <div class="projects">
-      <button class="project" data-project="parking" aria-label="파킹프렌즈 프로젝트 이미지 열기"><span class="project-image"><img src="assets/parking.webp" alt="파킹프렌즈 캐릭터 콘텐츠" loading="lazy" width="720" height="1280"><span class="project-action">VIEW PROJECT ↗</span></span><span class="project-info"><span><strong>Parking Friends</strong><span class="project-ko">파킹프렌즈</span></span><span class="project-type">BRAND CONTENT <span>01</span></span></span></button>
-      <button class="project" data-project="wooing" aria-label="우잉 광고 영상 재생"><span class="project-image"><img src="assets/wooing.webp" alt="우잉 주얼리 광고" loading="lazy" width="720" height="1280"><span class="project-action">PLAY FILM <span aria-hidden="true">▷</span></span></span><span class="project-info"><span><strong>Wooing</strong><span class="project-ko">우잉 주얼리</span></span><span class="project-type">BRAND CONTENT <span>02</span></span></span></button>
-      <button class="project" data-project="buldak" aria-label="삼양 불닭 프로젝트 이미지 열기"><span class="project-image"><img src="assets/buldak.webp" alt="삼양 불닭 브랜드 콘텐츠" loading="lazy" width="720" height="1280"><span class="project-action">VIEW PROJECT ↗</span></span><span class="project-info"><span><strong>Samyang Buldak</strong><span class="project-ko">삼양 불닭</span></span><span class="project-type">BRAND CONTENT <span>03</span></span></span></button>
-      <button class="project" data-project="kipling" aria-label="키플링 프로젝트 이미지 열기"><span class="project-image"><img src="assets/kipling.webp" alt="키플링 몽키 캐릭터 콘텐츠" loading="lazy" width="720" height="1280"><span class="project-action">VIEW PROJECT ↗</span></span><span class="project-info"><span><strong>Kipling</strong><span class="project-ko">키플링</span></span><span class="project-type">BRAND CONTENT <span>04</span></span></span></button>
+  <section id="work" class="work section work-filmstrip" aria-labelledby="work-title">
+    <div class="filmstrip-heading"><h2 id="work-title">WORK</h2><p>Stories, made visible.</p></div>
+    <div class="filmstrip" tabindex="0" role="region" aria-label="작업 포트폴리오" aria-describedby="filmstrip-help">
+      <button class="film-card film-parking" data-project="parking" aria-label="파킹프렌즈 프로젝트 이미지 열기"><img src="assets/film-parking.webp" alt="파킹프렌즈 캐릭터 콘텐츠" loading="lazy" width="720" height="940" draggable="false"><span class="film-caption"><strong>Parking Friends</strong><span>BRAND CONTENT</span></span></button>
+      <button class="film-card film-wooing" data-project="wooing" aria-label="우잉 광고 영상 재생"><img src="assets/film-wooing.webp" alt="푸른 빛 아래의 우잉 주얼리" loading="lazy" width="720" height="940" draggable="false"><span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="film-caption"><strong>WOOING</strong><span>BRAND CONTENT</span></span></button>
+      <button class="film-card film-kipling" data-project="kipling" aria-label="키플링 프로젝트 이미지 열기"><img src="assets/film-kipling.webp" alt="분홍색 키플링 몽키 캐릭터" loading="lazy" width="720" height="940" draggable="false"><span class="film-caption"><strong>Kipling</strong><span>BRAND CONTENT</span></span></button>
+      <button class="film-card film-buldak" data-project="buldak" aria-label="삼양 불닭 프로젝트 이미지 열기"><img src="assets/film-buldak.webp" alt="삼양 불닭 브랜드 콘텐츠" loading="lazy" width="720" height="940" draggable="false"><span class="film-caption"><strong>Samyang Buldak</strong><span>BRAND CONTENT</span></span></button>
     </div>
+    <div class="filmstrip-controls"><p id="filmstrip-help"><span class="drag-label">DRAG TO EXPLORE</span><span class="swipe-label">SWIPE TO EXPLORE</span></p><input class="filmstrip-progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="작업 포트폴리오 스크롤 위치"><div class="filmstrip-step"><button type="button" class="film-prev" aria-label="이전 작업 보기">PREV</button><button type="button" class="film-next" aria-label="다음 작업 보기">NEXT</button></div></div>
   </section>
 
   <section id="about" class="about section">
@@ -65,10 +65,28 @@
     </ul>
   </section>
 
-  <section id="contact" class="contact section">
-    <div class="section-top"><span class="label">03 / CONTACT</span><span class="small">YOUR NEXT IDEA STARTS HERE</span></div>
-    <h2>Have an idea?<br>Let’s make it <em>move.</em></h2>
-    <div class="contact-bottom"><div><p>새로운 프로젝트, 새로운 가능성.<br>AIM STUDIO와 이야기해 보세요.</p><a class="email-link" href="mailto:ai.ai.moonlightent@gmail.com">ai.ai.moonlightent@gmail.com <span aria-hidden="true">↗</span></a></div><a class="contact-button" href="mailto:ai.ai.moonlightent@gmail.com">LET’S TALK <span aria-hidden="true">↗</span><small>PROJECT INQUIRIES</small></a></div>
+  <section id="contact" class="contact section contact-studio" aria-labelledby="contact-title">
+    <div class="section-top"><span class="label">CONTACT</span><span class="small">YOUR NEXT IDEA STARTS HERE</span></div>
+    <h2 id="contact-title"><span class="contact-question">Have an idea?</span><span class="contact-statement">LET’S GET IT <em>REALIZED.</em></span></h2>
+    <div class="contact-grid">
+      <div class="contact-details">
+        <dl>
+          <div><dt>ADDRESS</dt><dd>서울시 강남구 삼성로 648, 4F</dd></div>
+          <div><dt>TEL</dt><dd><a href="tel:+821091299606">010 - 9129 - 9606</a></dd></div>
+          <div><dt>E-MAIL</dt><dd><a href="mailto:ai.moonlightent@gmail.com">ai.moonlightent@gmail.com</a></dd></div>
+        </dl>
+        <a class="contact-map" href="https://www.google.com/maps/search/?api=1&amp;query=서울시+강남구+삼성로+648" target="_blank" rel="noopener noreferrer">지도에서 보기</a>
+        <p class="contact-note">새로운 프로젝트, 새로운 가능성.<br>AIM STUDIO와 이야기해 보세요.</p>
+      </div>
+      <form class="contact-form" id="inquiry-form">
+        <fieldset class="inquiry-types"><legend>문의 유형</legend><label><input type="radio" name="type" value="광고 제작" checked><span>광고 제작</span></label><label><input type="radio" name="type" value="브랜드 콘텐츠"><span>브랜드 콘텐츠</span></label><label><input type="radio" name="type" value="협업 제안"><span>협업 제안</span></label><label><input type="radio" name="type" value="기타"><span>기타</span></label></fieldset>
+        <div class="contact-fields"><label>이름 <span aria-hidden="true">*</span><input name="name" autocomplete="name" required maxlength="80"></label><label>회사 / 소속<input name="company" autocomplete="organization" maxlength="120"></label></div>
+        <label class="contact-field">이메일 <span aria-hidden="true">*</span><input type="email" name="email" autocomplete="email" required maxlength="180"></label>
+        <label class="contact-field">문의 내용 <span aria-hidden="true">*</span><textarea name="message" rows="4" required maxlength="3000" placeholder="어떤 프로젝트를 함께 만들고 싶으신가요?"></textarea></label>
+        <div class="contact-send-row"><p id="contact-mail-help">보내기를 누르면 작성한 내용이 메일 앱으로 연결됩니다.<br>메일 앱에서 전송을 완료해 주세요.</p><button type="submit" class="contact-send" aria-describedby="contact-mail-help">보내기</button></div>
+        <p class="contact-status" id="contact-status" role="status"></p>
+      </form>
+    </div>
   </section>
 </main>
 <footer class="footer"><a href="#home" class="footer-wordmark" aria-label="AIM STUDIO 맨 위로">aim<span>studio</span></a><span>© <span id="year">2026</span> AIM STUDIO</span><a href="https://www.instagram.com/aim__official__/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a><a href="#home">BACK TO TOP ↑</a></footer>

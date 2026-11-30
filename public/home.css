@@ -1,6 +1,6 @@
 /* AIM's white canvas and three logo colors. */
 :root{--aim-blue:#164de8;--aim-orange:#ef721d;--aim-green:#329b2a;--blue:var(--aim-blue);--orange:var(--aim-orange);--home-bg:#fff;--home-text:#171717;--home-accent:var(--aim-blue)}
-.header,.header.home-header{background:rgba(255,255,255,.97);color:var(--home-text);border-bottom-color:#ededed;backdrop-filter:blur(16px)}
+.header,.header.home-header{background:#fff;color:var(--home-text);border-bottom-color:#ededed;backdrop-filter:none}
 .header .logo-crop{mix-blend-mode:normal}
 .header .logo-crop img{filter:none}
 .header nav{gap:8px}
@@ -12,7 +12,7 @@
 .header nav a::after{display:none}
 .header nav a:focus-visible{background:var(--nav-bg);color:var(--nav-ink);outline:2px solid var(--nav-ink);outline-offset:3px}
 @media(hover:hover){.header nav a:hover{background:var(--nav-bg);color:var(--nav-ink)}}
-.hero{background:#fff;color:var(--home-text);min-height:calc(100svh - 105px);padding-top:0;padding-bottom:42px;display:grid;grid-template-rows:1fr auto;position:relative;border-bottom:1px solid #e8e8e8}
+.hero{background:#fff;color:var(--home-text);min-height:calc(100svh - var(--header-height));padding-top:0;padding-bottom:42px;display:grid;grid-template-rows:1fr auto;position:relative;border-bottom:1px solid #e8e8e8}
 .hero-stage{align-self:center;padding:75px 0 85px}
 .hero-kicker{font-size:clamp(14px,1.55vw,25px);letter-spacing:.13em;line-height:1.5;color:#555;font-weight:500;margin:0 0 36px}
 .kicker-ai{color:#b64b0d}
@@ -41,7 +41,7 @@
 @media(max-width:760px){
  .header nav{background:#fff;border-bottom-color:#ededed;gap:8px}
  .header nav a{font-size:22px;letter-spacing:.04em;padding:12px 20px}
- .hero{min-height:calc(100svh - 80px);padding-bottom:28px}
+ .hero{min-height:calc(100svh - var(--header-height));padding-bottom:28px}
  .hero-stage{padding:72px 0 70px}
  .hero-kicker{font-size:14px;letter-spacing:.025em;margin-bottom:26px}
  .hero h1{font-size:clamp(45px,10.9vw,82px);line-height:1.12;letter-spacing:-.055em}
@@ -58,7 +58,7 @@
 
 /* PARTNER: all eight original CI assets visible together below the header. */
 .header nav a[href="#partners"]{--nav-bg:#ffe0c9;--nav-ink:#8f3a09}
-.partners{background:#fff;color:#080808;height:calc(100svh - 110px);min-height:490px;padding-top:clamp(20px,3svh,36px);padding-bottom:clamp(20px,3svh,36px);display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(16px,3svh,28px)}
+.partners{background:#fff;color:#080808;height:calc(100svh - var(--header-height));min-height:490px;padding-top:clamp(20px,3svh,36px);padding-bottom:clamp(20px,3svh,36px);display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(16px,3svh,28px)}
 .partners-heading{text-align:center;max-width:1240px;margin:0 auto}
 .partners-eyebrow{font-size:14px;font-weight:600;letter-spacing:.28em;line-height:1.5;margin:0 0 10px;padding-left:.28em}
 .partners h2{font-size:clamp(28px,3.2vw,48px);font-weight:800;letter-spacing:-.055em;line-height:1.25;word-break:keep-all;margin:0}
@@ -73,7 +73,7 @@
 .partner-knotted img{max-width:220px}
 .partner-mds-sphere img{max-width:260px}
 @media(max-width:760px){
- .partners{height:calc(100svh - 80px);min-height:550px;padding-top:22px;padding-bottom:24px;gap:20px}
+ .partners{height:calc(100svh - var(--header-height));min-height:550px;padding-top:22px;padding-bottom:24px;gap:20px}
  .partners-eyebrow{font-size:14px;letter-spacing:.18em;margin-bottom:10px}
  .partners h2{font-size:clamp(26px,6.5vw,38px);line-height:1.3}
  .partners-description{font-size:16px;max-width:290px;margin:10px auto 0}
@@ -133,7 +133,7 @@
 .inquiry-types span{display:block;padding:11px 16px;border:1px solid #d8d8d8;border-radius:99px;font-size:14px;transition:background .2s,border-color .2s}
 .inquiry-types input:checked+span{background:#bfe8ca;border-color:#bfe8ca;color:#15532a}
 .inquiry-types input:focus-visible+span{outline:2px solid var(--aim-blue);outline-offset:3px}
-.contact-fields{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.contact-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .contact-form label:not(.inquiry-types label){font-size:14px;line-height:1.5;color:#656565}
 .contact-field{display:block;margin-top:22px}
 .contact-form input:not([type=radio]),.contact-form textarea{width:100%;display:block;border:0;border-bottom:1px solid #ccc;border-radius:0;background:transparent;padding:12px 0;color:#171717;font:inherit;font-size:16px;line-height:1.6;box-sizing:border-box;min-width:0}
@@ -170,5 +170,34 @@
 @media(max-width:760px){.contact-studio>.section-top{padding-top:12px}.contact-map-frame iframe{height:260px}.contact-map-links{gap:8px}}
 
 .header nav a[href="#work"]{--nav-bg:#d3f6e1;--nav-ink:#15472b}
-.header nav a[href="#work"].active{color:#171717}
-.header nav a[href="#work"].active::after{display:block;content:"";position:absolute;width:32px;height:3px;background:#77dfa0;border-radius:3px;left:50%;bottom:5px;transform:translateX(-50%)}
+.header nav a.active{background:var(--nav-bg);color:var(--nav-ink)}
+
+/* Finish details: readable labels, stable alignment and narrow-screen forms. */
+.about-copy p{word-break:keep-all;overflow-wrap:break-word}
+.section-top{font-size:14px;line-height:1.5}
+.section-top .small{font-size:12px;line-height:1.5;text-align:right}
+.film-play{font-size:14px}
+.contact-details dt{font-size:14px;letter-spacing:.04em}
+.contact-send-row p{font-size:13px}
+.footer{font-size:12px}
+.footer-wordmark span{font-size:12px}
+.dialog-header .label{font-size:12px}
+.close-dialog{min-height:44px;font-size:12px}
+.contact-status:empty{display:none}
+@media(max-width:760px){
+ .header nav{max-height:calc(100dvh - var(--header-height));overflow-y:auto}
+ .header nav a{width:100%}
+ .section-top{font-size:12px;align-items:flex-start}
+ .section-top .small{font-size:11px;max-width:52%;letter-spacing:.04em}
+ .contact-fields>label{min-width:0}
+ .footer{font-size:12px;line-height:1.5;gap:20px}
+ .close-dialog{font-size:12px;padding:12px}
+}
+@media(max-width:420px){
+ .contact-details dl>div{grid-template-columns:1fr;gap:6px;padding:16px 0}
+ .contact-details dd{overflow-wrap:break-word}
+ .contact-fields{grid-template-columns:1fr;gap:22px}
+ .contact-send-row{flex-direction:column;align-items:stretch;gap:16px}
+ .contact-send{align-self:flex-end;min-width:110px}
+}
+

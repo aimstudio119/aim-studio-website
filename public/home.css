@@ -56,37 +56,32 @@
 @media(max-height:700px) and (min-width:761px){.hero-stage{padding:45px 0}.hero h1{font-size:min(8vw,100px)}.hero-kicker{margin-bottom:20px}.hero{padding-bottom:28px}}
 @media(prefers-reduced-motion:reduce){.header nav a,.hero-contact,.contact-button{transition:none}.hero-contact:hover{transform:none}}
 
-/* Approved brand-poster layout: original CI assets in a 3 / 2 / 3 composition. */
-.partners{background:#fff;color:#080808;padding-top:88px;padding-bottom:96px}
-.partners-heading{text-align:center;max-width:1240px;margin:0 auto 52px}
-.partners-eyebrow{font-size:clamp(14px,1.5vw,22px);font-weight:600;letter-spacing:.3em;line-height:1.5;margin:0 0 20px;padding-left:.3em}
-.partners h2{font-size:clamp(32px,4.5vw,72px);font-weight:800;letter-spacing:-.055em;line-height:1.25;word-break:keep-all;margin:0}
-.partners-description{font-size:clamp(16px,1.7vw,25px);line-height:1.7;letter-spacing:-.035em;margin:16px 0 0;word-break:keep-all}
-.partners-wall{list-style:none;padding:0;margin:0 auto;max-width:1400px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 52px;align-items:center}
-.partner-logo{grid-column:span 2;min-width:0;height:160px;display:flex;align-items:center;justify-content:center;padding:10px 12px}
-.partner-logo img{display:block;width:100%;height:100%;object-fit:contain;max-width:350px;transform:scale(.7);transform-origin:center}
-.partner-kipling,.partner-wooing{grid-column:span 3;height:235px;padding:12px 30px}
-.partner-kipling img{max-width:470px}
-.partner-wooing img{max-width:510px}
-.partner-gangnam img{max-width:200px;max-height:160px}
-.partner-knotted img{max-width:300px;max-height:135px}
-.partner-mds-sphere img{max-width:340px}
-@media(max-width:1000px){
- .partners-wall{gap:28px 30px}
- .partner-logo{height:130px;padding:8px}
- .partner-kipling,.partner-wooing{height:185px;padding:10px 16px}
- .partner-gangnam img{max-height:130px}
-}
-@media(max-width:600px){
- .partners{padding-top:60px;padding-bottom:60px}
- .partners-heading{margin-bottom:35px}
- .partners-eyebrow{font-size:14px;letter-spacing:.2em;margin-bottom:14px}
- .partners h2{font-size:clamp(28px,7vw,40px);line-height:1.35}
- .partners-description{font-size:16px;max-width:290px;margin:14px auto 0}
- .partners-wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
- .partner-logo,.partner-kipling,.partner-wooing{grid-column:span 1;height:100px;padding:6px 0}
- .partner-gangnam img{max-height:100px}
- .partner-knotted img{max-height:80px}
+/* PARTNER: all eight original CI assets visible together below the header. */
+.header nav a[href="#partners"]{--nav-bg:#ffe0c9;--nav-ink:#8f3a09}
+.partners{background:#fff;color:#080808;height:calc(100svh - 110px);min-height:490px;padding-top:clamp(20px,3svh,36px);padding-bottom:clamp(20px,3svh,36px);display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(16px,3svh,28px)}
+.partners-heading{text-align:center;max-width:1240px;margin:0 auto}
+.partners-eyebrow{font-size:14px;font-weight:600;letter-spacing:.28em;line-height:1.5;margin:0 0 10px;padding-left:.28em}
+.partners h2{font-size:clamp(28px,3.2vw,48px);font-weight:800;letter-spacing:-.055em;line-height:1.25;word-break:keep-all;margin:0}
+.partners-description{font-size:clamp(16px,1.25vw,19px);line-height:1.5;letter-spacing:-.035em;margin:10px 0 0;word-break:keep-all}
+.partners-wall{list-style:none;padding:0;margin:0 auto;width:100%;max-width:1200px;min-height:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(8px,2svh,20px) clamp(20px,4vw,64px);align-items:stretch}
+.partner-logo{grid-column:span 2;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px}
+.partner-logo img{display:block;width:85%;height:100%;max-height:125px;max-width:270px;object-fit:contain}
+.partner-kipling,.partner-wooing{grid-column:span 3}
+.partner-kipling img{max-width:310px}
+.partner-wooing img{max-width:330px}
+.partner-gangnam img{max-width:86px}
+.partner-knotted img{max-width:220px}
+.partner-mds-sphere img{max-width:260px}
+@media(max-width:760px){
+ .partners{height:calc(100svh - 80px);min-height:550px;padding-top:22px;padding-bottom:24px;gap:20px}
+ .partners-eyebrow{font-size:14px;letter-spacing:.18em;margin-bottom:10px}
+ .partners h2{font-size:clamp(26px,6.5vw,38px);line-height:1.3}
+ .partners-description{font-size:16px;max-width:290px;margin:10px auto 0}
+ .partners-wall{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:14px 24px;max-width:560px}
+ .partner-logo,.partner-kipling,.partner-wooing{grid-column:span 1;padding:6px 0}
+ .partner-logo img{width:100%;max-height:100px}
+ .partner-gangnam img{max-width:62px}
+ .partner-knotted img{max-width:155px}
 }
 
 /* Film library: consistent cards, category filters and project search. */

@@ -40,3 +40,36 @@
  .hero-work{font-size:10px;letter-spacing:.03em;gap:8px}
 }
 @media(max-height:700px) and (min-width:761px){.hero-stage{padding:45px 0}.hero h1{font-size:min(8vw,100px)}.hero-kicker{margin-bottom:20px}.hero{padding-bottom:28px}}
+
+/* Approved brand-poster layout: original CI assets in a 3 / 2 / 3 composition. */
+.partners{background:#fff;color:#080808;padding-top:88px;padding-bottom:96px}
+.partners-heading{text-align:center;max-width:1240px;margin:0 auto 52px}
+.partners-eyebrow{font-size:clamp(14px,1.5vw,22px);font-weight:600;letter-spacing:.3em;line-height:1.5;margin:0 0 20px;padding-left:.3em}
+.partners h2{font-size:clamp(32px,4.5vw,72px);font-weight:800;letter-spacing:-.055em;line-height:1.25;word-break:keep-all;margin:0}
+.partners-description{font-size:clamp(16px,1.7vw,25px);line-height:1.7;letter-spacing:-.035em;margin:16px 0 0;word-break:keep-all}
+.partners-wall{list-style:none;padding:0;margin:0 auto;max-width:1400px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 52px;align-items:center}
+.partner-logo{grid-column:span 2;min-width:0;height:160px;display:flex;align-items:center;justify-content:center;padding:10px 12px}
+.partner-logo img{display:block;width:100%;height:100%;object-fit:contain;max-width:350px}
+.partner-kipling,.partner-wooing{grid-column:span 3;height:235px;padding:12px 30px}
+.partner-kipling img{max-width:470px}
+.partner-wooing img{max-width:510px}
+.partner-gangnam img{max-width:200px;max-height:160px}
+.partner-knotted img{max-width:300px;max-height:135px}
+.partner-mds-sphere img{max-width:340px}
+@media(max-width:1000px){
+ .partners-wall{gap:28px 30px}
+ .partner-logo{height:130px;padding:8px}
+ .partner-kipling,.partner-wooing{height:185px;padding:10px 16px}
+ .partner-gangnam img{max-height:130px}
+}
+@media(max-width:600px){
+ .partners{padding-top:60px;padding-bottom:60px}
+ .partners-heading{margin-bottom:35px}
+ .partners-eyebrow{font-size:14px;letter-spacing:.2em;margin-bottom:14px}
+ .partners h2{font-size:clamp(28px,7vw,40px);line-height:1.35}
+ .partners-description{font-size:16px;max-width:290px;margin:14px auto 0}
+ .partners-wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
+ .partner-logo,.partner-kipling,.partner-wooing{grid-column:span 1;height:100px;padding:6px 0}
+ .partner-gangnam img{max-height:100px}
+ .partner-knotted img{max-height:80px}
+}

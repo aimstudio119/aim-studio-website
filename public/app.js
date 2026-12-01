@@ -30,27 +30,6 @@ dialog.addEventListener('click',e=>{const r=dialog.getBoundingClientRect();if(e.
 dialog.addEventListener('close',()=>{media.querySelector('video')?.pause();media.replaceChildren();document.body.classList.remove('modal-open');opener?.focus({preventScroll:true});});
 
 
-// Filters and search compose, without a fixed limit on the project count.
-const filmCards=[...document.querySelectorAll('.film-card')];
-const filterButtons=[...document.querySelectorAll('[data-filter]')];
-const workSearch=document.querySelector('#work-search');
-let activeFilter='all';
-function filterWork(){
- const query=workSearch.value.trim().toLocaleLowerCase();
- let count=0;
- filmCards.forEach(card=>{
-  const visible=(activeFilter==='all'||card.dataset.categories.split(' ').includes(activeFilter))&&card.dataset.search.toLocaleLowerCase().includes(query);
-  card.hidden=!visible;if(visible)count++;
- });
- document.querySelector('#work-empty').hidden=count>0;
-}
-filterButtons.forEach(button=>button.addEventListener('click',()=>{
- activeFilter=button.dataset.filter;
- filterButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
- filterWork();
-}));
-workSearch.addEventListener('input',filterWork);
-
 const inquiryForm=document.querySelector('#inquiry-form');
 inquiryForm.addEventListener('submit',e=>{
  e.preventDefault();
